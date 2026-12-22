@@ -603,7 +603,7 @@ footer{
     <h2>Tell us about your restaurant.</h2>
     <p class="section-lede">Every application is read by Manny personally. This isn't a form that feeds an algorithm — it's the start of a conversation. If you're accepted, you'll hear back with next steps.</p>
     <div class="form-wrap">
-      <form id="adamForm" action="https://formspree.io/f/xdekgzog" method="POST">
+      <form id="adamForm">
         <div class="form-row">
           <div class="field">
             <label for="fname">Your name <span style="color:var(--gold)">*</span></label>
@@ -693,41 +693,42 @@ document.addEventListener('DOMContentLoaded', function() {
     var payload = {};
     data.forEach(function(v, k) { payload[k] = v; });
 
-    // Formspree
+    // Applications go straight to HubSpot (Formspree removed 12/22/2026).
+    // Field names must match HubSpot contact properties.
+    var answers = [
+      'ADAM APPLICATION',
+      'Applying for: ' + payload.tier,
+      'About the restaurant or firm: ' + payload.about,
+      'Biggest blind spot: ' + payload.blindspot,
+      'Why join: ' + payload.why
+    ].join('\n\n');
+    var hsFields = [
+      { name: 'firstname', value: payload.name },
+      { name: 'email', value: payload.email },
+      { name: 'company', value: payload.restaurant },
+      { name: 'message', value: answers }
+    ];
+    if (payload.phone) { hsFields.push({ name: 'phone', value: payload.phone }); }
+
     try {
-      var res = await fetch('https://formspree.io/f/xdekgzog', {
+      var res = await fetch('https://api.hsforms.com/submissions/v3/integration/submit/246384964/05d9d0d0-88e3-4ca9-a002-44bc03df5b8c', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: hsFields, context: { pageUri: window.location.href, pageName: 'ADAM Application' } })
       });
-      if (res.ok) {
-        successDiv.style.display = 'block';
-        form.reset();
-        btn.textContent = 'Application Submitted';
-        btn.style.background = 'rgba(199,154,68,0.25)';
-        btn.style.color = 'var(--gold-bright)';
-      } else {
-        errorDiv.textContent = 'Something went wrong. Please email manny@martinezconsultingco.com directly.';
-        errorDiv.style.display = 'block';
-        btn.textContent = 'Submit My Application';
-        btn.disabled = false;
-      }
+      if (!res.ok) { throw new Error('HubSpot returned ' + res.status); }
+      successDiv.style.display = 'block';
+      form.reset();
+      btn.textContent = 'Application Submitted';
+      btn.style.background = 'rgba(199,154,68,0.25)';
+      btn.style.color = 'var(--gold-bright)';
     } catch(err) {
-      errorDiv.textContent = 'Could not submit. Please email manny@martinezconsultingco.com directly.';
+      console.error('Application error:', err);
+      errorDiv.textContent = 'Your application did not go through. Your answers are still here, so please try again, or email manny@martinezconsultingco.com.';
       errorDiv.style.display = 'block';
       btn.textContent = 'Submit My Application';
       btn.disabled = false;
     }
-
-    // HubSpot CRM (fire and forget)
-    try {
-      var hsFields = Object.keys(payload).map(function(k) { return { name: k, value: payload[k] }; });
-      fetch('https://api.hsforms.com/submissions/v3/integration/submit/246384964/05d9d0d0-88e3-4ca9-a002-44bc03df5b8c', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fields: hsFields, context: { pageUri: window.location.href, pageName: 'ADAM Founders' } })
-      });
-    } catch(e) { console.error('HubSpot error:', e); }
   });
 });
 </script>
