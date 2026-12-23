@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ADAM — Advanced Dining Analysis & Management</title>
+<title>ADAM | Walk your restaurant like a district manager</title>
+<meta name="description" content="ADAM guides restaurant owners through a walk of their own restaurant and shows what to fix first. Founding spots are open to 10 restaurant locations and 3 consulting firms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -225,7 +226,7 @@ section{scroll-margin-top:72px;}
   position:relative;
 }
 .price-card.featured::before{
-  content:'15 Locations';
+  content:'10 Locations';
   position:absolute;top:-1px;right:24px;
   font-family:'IBM Plex Mono',monospace;
   font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
@@ -277,6 +278,8 @@ section{scroll-margin-top:72px;}
   cursor:pointer;
 }
 .price-cta-ghost:hover{border-color:var(--gold);color:var(--gold-bright);}
+.price-list li strong{color:#fff;font-weight:600;}
+.price-promise{font-size:13.5px;color:var(--gold-bright);line-height:1.55;margin-bottom:22px;}
 .price-note{font-size:12px;color:var(--steel);text-align:center;margin-top:10px;}
 .pricing-caveat{
   margin-top:28px;
@@ -333,6 +336,29 @@ section{scroll-margin-top:72px;}
   display:none;
 }
 .form-status.show{display:block;}
+.confirm{outline:none;}
+.confirm h2{overflow-wrap:anywhere;}
+.confirm-card{
+  max-width:640px;margin-top:36px;padding:34px 36px;
+  background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:2px;
+}
+.confirm-card h3{font-size:21px;margin-bottom:22px;}
+.confirm-steps{list-style:none;counter-reset:step;}
+.confirm-steps li{
+  counter-increment:step;position:relative;padding:0 0 22px 50px;
+  color:var(--steel);font-size:15px;line-height:1.65;
+}
+.confirm-steps li::before{
+  content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;
+  border:1px solid var(--gold);border-radius:50%;color:var(--gold-bright);
+  font-family:'Fraunces',Georgia,serif;font-size:15px;line-height:30px;text-align:center;
+}
+.confirm-steps li strong{display:block;color:var(--cream);font-weight:600;font-size:16px;}
+.confirm-sign{border-top:1px solid var(--line-soft);padding-top:22px;color:var(--cream);font-size:15px;}
+.confirm-sign .who{font-family:'Fraunces',Georgia,serif;font-size:19px;color:var(--gold-bright);margin-top:34px;}
+.confirm-sign .role{font-size:13px;color:var(--steel);}
+.confirm-sign a{color:var(--gold-bright);border-bottom:1px solid var(--line);}
+@media(max-width:480px){.confirm-card{padding:26px 22px;}}
 
 /* ---- FOOTER ---- */
 footer{
@@ -384,6 +410,60 @@ footer{
   .price-card{padding:28px 22px;}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+.price-card{display:flex;flex-direction:column;}
+.price-card .price-list{flex:1 0 auto;}
+.price-for{font-size:15.5px;color:var(--cream);line-height:1.5;margin:4px 0 18px;min-height:3em;}
+.both{margin-top:24px;border:1px solid var(--line);padding:30px 32px;}
+.both h3{font-size:19px;margin-bottom:18px;}
+.both-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.both-grid strong{display:block;color:var(--gold-bright);font-size:14.5px;font-weight:600;margin-bottom:5px;}
+.both-grid span{display:block;font-size:13.5px;color:var(--cream);line-height:1.5;}
+@media(max-width:800px){.both-grid{grid-template-columns:1fr;gap:16px;}.both{padding:26px 22px;}.price-for{min-height:0;}}
+.stat-label{display:block;line-height:1.4;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0 44px;}
+.step .n{display:inline-block;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;text-align:center;line-height:32px;color:var(--gold-bright);font-family:'Fraunces',Georgia,serif;margin-bottom:14px;}
+.step h3{font-size:20px;margin-bottom:8px;}
+.step p{font-size:15px;color:var(--cream);line-height:1.65;}
+.tag-label{font-size:13.5px;font-weight:600;color:var(--cream);margin-top:28px;}
+.tag-label + .feature-tags{margin-top:12px;}
+.dropin{margin-top:24px;border-left:3px solid var(--gold);background:var(--panel-2);padding:24px 28px;}
+.dropin h3{font-size:20px;margin-bottom:6px;}
+.dropin p{font-size:15px;line-height:1.65;max-width:72ch;}
+.report{background:#FBF8F1;color:#2A251D;margin-top:36px;padding:0 40px 36px;max-width:820px;border-radius:3px;}
+.report h3,.report h4,.report h5{color:#15130F;}
+.r-flag{margin:0 -40px 30px;padding:10px 40px;background:var(--gold);color:#1A1408;font-size:13.5px;font-weight:600;border-radius:3px 3px 0 0;}
+.r-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;}
+.r-head h3{font-size:28px;}
+.r-head p{font-size:14px;color:#5E5545;margin-top:4px;}
+.r-score{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.r-score b{font-family:'Fraunces',Georgia,serif;font-size:46px;line-height:1;color:#7A5716;font-weight:600;}
+.r-score span{font-size:12.5px;color:#5E5545;line-height:1.35;}
+.r-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px;margin:26px 0 6px;}
+.r-bar{display:grid;grid-template-columns:120px 1fr 28px;gap:12px;align-items:center;font-size:13.5px;}
+.r-bar i{height:7px;background:#E7DFCD;border-radius:4px;overflow:hidden;}
+.r-bar em{display:block;height:100%;background:#A87A26;}
+.r-bar b{font-weight:600;text-align:right;}
+.report h4{font-size:19px;margin:30px 0 4px;}
+.r-rec{display:flex;gap:18px;padding:20px 0;border-top:1px solid #DDD3BE;}
+.report h4 + .r-rec{border-top:none;}
+.r-n{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#15130F;color:#fff;text-align:center;line-height:30px;font-size:14px;font-weight:600;}
+.r-rec h5{font-size:17px;}
+.r-meta{font-size:13px;color:#8A3B1E;font-weight:600;margin:2px 0 6px;}
+.r-note{font-style:italic;font-size:14.5px;color:#4A4336;}
+.r-rec dl{display:grid;grid-template-columns:130px 1fr;gap:6px 16px;margin-top:12px;font-size:14.5px;line-height:1.55;}
+.r-rec dt{font-weight:600;}
+.r-times{display:grid;gap:8px;margin-top:10px;font-size:14.5px;}
+.r-times div{display:grid;grid-template-columns:170px 1fr;gap:16px;}
+.r-times b{font-weight:600;}
+.r-times i{font-style:normal;font-weight:600;margin-left:8px;}
+.r-times .late{color:#8A3B1E;}.r-times .ok{color:#3B6632;}
+@media(max-width:720px){
+  .steps{grid-template-columns:1fr;gap:26px;}
+  .report{padding:0 20px 26px;}.r-flag{margin:0 -20px 24px;padding:10px 20px;}
+  .r-head{flex-direction:column;gap:14px;}.r-bars{grid-template-columns:1fr;}
+  .r-rec{gap:12px;}.r-rec dl{grid-template-columns:1fr;gap:0;}.r-rec dd{margin-bottom:8px;}
+  .r-times div{grid-template-columns:1fr;gap:0;}.r-times i{display:block;margin-left:0;}
+}
 </style>
 </head>
 <body>
@@ -397,6 +477,7 @@ footer{
     </div>
     <div class="nav-links">
       <a href="#about">About</a>
+      <a href="#sample">Sample report</a>
       <a href="#founders-circle">Founders</a>
       <a href="#apply">Apply</a>
     </div>
@@ -410,12 +491,12 @@ footer{
 <!-- HERO -->
 <header class="hero" id="top">
   <div class="hero-inner">
-    <div class="hero-kicker">Founding Members — Limited to 15 Locations</div>
-    <h1>Independent restaurants deserve the same intelligence chains have.<br>Help us build it.</h1>
-    <p class="hero-sub">ADAM is being built by someone who spent <strong>39 years operating restaurants at every level.</strong> ADAM's founders are a small group of serious operators — and the consultants who serve them — who get to use it early, shape what it becomes, and lock in founding pricing for life.</p>
+    <div class="hero-kicker">Founding spots: 10 restaurant locations, 3 consulting firms</div>
+    <h1>Walk your restaurant like a district manager.</h1>
+    <p class="hero-sub">Independent restaurants deserve the same intelligence chains have. ADAM shows you <strong>what to look for, what to fix first, and whether it got better.</strong> It's being built by a former District Manager with 39 years in hospitality, and he's looking for a few founders to help shape it.</p>
     <div class="hero-ctas">
       <a href="#apply" class="btn-primary">Apply to Become a Founder</a>
-      <a href="#about" class="btn-ghost">Learn More</a>
+      <a href="#sample" class="btn-ghost">See a Sample Report</a>
     </div>
   </div>
 </header>
@@ -423,22 +504,10 @@ footer{
 <!-- STATS -->
 <div class="stats">
   <div class="wrap stats-grid">
-    <div class="stat">
-      <span class="stat-num">39</span>
-      <span class="stat-label">Years in hospitality</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">14</span>
-      <span class="stat-label">Restaurants operated</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">$20M+</span>
-      <span class="stat-label">P&L managed</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">15</span>
-      <span class="stat-label">Founding member locations</span>
-    </div>
+    <div class="stat"><span class="stat-num">39</span><span class="stat-label">Years in hospitality</span></div>
+    <div class="stat"><span class="stat-num">14</span><span class="stat-label">Restaurants overseen as a District Manager</span></div>
+    <div class="stat"><span class="stat-num">10</span><span class="stat-label">Founding restaurant locations</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Founding consulting firms</span></div>
   </div>
 </div>
 
@@ -446,99 +515,134 @@ footer{
 <section class="section" id="about">
   <div class="wrap">
     <div class="section-kicker">Why ADAM Exists</div>
-    <h2>Chains have systems.<br>Independent operators have instinct.</h2>
-    <p class="section-lede">The restaurant across the street with 200 locations has a dedicated COO, an operations intelligence platform, compliance systems, and an advisory team. You have experience, hustle, and a gut feeling.</p>
-    <p class="section-lede">ADAM exists to close that gap — not with enterprise software at enterprise prices, but with a platform built by someone who has been on your side of the pass-through window for nearly four decades.</p>
+    <h2>Chains have district managers.<br>Your restaurant has you.</h2>
+    <p class="section-lede">In a chain, someone walks each restaurant with fresh eyes, says what to fix first, and comes back to check. In an independent, that job lands on the owner, on top of everything else.</p>
+    <p class="section-lede">When you're there every day, it's easy to stop seeing things. ADAM helps you see them again.</p>
     <div class="problem-grid">
       <div class="problem-col">
         <h3>What chains have</h3>
-        <p>Real-time operational audits. AI-assisted advisory. Compliance tracking. Multi-location dashboards. A COO who reads the data every Monday and tells the team what to fix first.</p>
+        <p>Written standards. Regular walks. A clear list of what to fix. Someone who follows up.</p>
       </div>
       <div class="problem-col">
         <h3>What independents have</h3>
-        <p>Experience. Instinct. A spreadsheet. And the same operational complexity as a chain — with none of the infrastructure to manage it.</p>
+        <p>Experience. Instinct. A spreadsheet. The same kinds of problems a chain has, and no one whose job is to walk in and find them.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- WHAT ADAM IS -->
-<section class="section section-alt">
+<section class="section section-alt" id="how">
   <div class="wrap">
-    <div class="section-kicker">The Platform</div>
-    <h2>An advisor.<br>Not another app.</h2>
-    <p class="section-lede"><strong>ADAM — Advanced Dining Analysis & Management</strong> is a multi-mode restaurant intelligence platform. Audit your operation the way a seasoned COO would. Get findings connected directly to what they're costing you. Receive AI-powered advisory that tells you not just what's wrong, but what to fix first.</p>
-    <p class="section-lede">Built for the operator running one restaurant or five. Not for chains. Not for investors. For you.</p>
+    <div class="section-kicker">How ADAM Works</div>
+    <h2>A checklist tells you what got checked.<br>ADAM tells you what to fix first.</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Walk it</h3><p>Use your phone to walk the dining room, kitchen, office and safety checks. ADAM tells you what to look for.</p></div>
+      <div class="step"><span class="n">2</span><h3>Fix it</h3><p>ADAM ranks the problems and drafts a fix for the biggest ones. You approve each one and decide who does it.</p></div>
+      <div class="step"><span class="n">3</span><h3>Walk it again</h3><p>ADAM compares the two walks, so you can see what got better, what didn't, and what slipped.</p></div>
+    </div>
+    <p class="tag-label">Planned for launch, by March 21, 2027</p>
     <div class="feature-tags">
-      <span class="tag highlight">Owner Mode</span>
-      <span class="tag highlight">AI Advisory Board</span>
+      <span class="tag highlight">Owner walk</span>
+      <span class="tag highlight">Ranked list of fixes</span>
+      <span class="tag highlight">AI recommendations you approve</span>
+      <span class="tag highlight">Walk-to-walk comparison</span>
+      <span class="tag highlight">Photos</span>
+      <span class="tag highlight">Works offline</span>
+      <span class="tag highlight">Reports you can share</span>
+    </div>
+    <p class="tag-label">Coming after launch</p>
+    <div class="feature-tags">
       <span class="tag">Secret Shopper Mode</span>
+      <span class="tag">Health &amp; Safety Mode</span>
       <span class="tag">GM / District Manager Mode</span>
-      <span class="tag">Health & Safety Mode</span>
-      <span class="tag">Mobile Field Capture</span>
-      <span class="tag">Voice-to-Text Notes</span>
-      <span class="tag">Photo Evidence</span>
-      <span class="tag">Offline Mode</span>
-      <span class="tag">GPS Timestamp</span>
-      <span class="tag">Prioritized Action Plans</span>
-      <span class="tag">Executive Reports</span>
-      <span class="tag">Multi-Location Dashboard</span>
-      <span class="tag">Corrective Action Tracking</span>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE REPORT -->
+<section class="section" id="sample">
+  <div class="wrap">
+    <div class="section-kicker">Sample Report</div>
+    <h2>See what you'd get.</h2>
+    <p class="section-lede">This is a sample of ADAM's Guest Experience Audit, the part that's built today. The owner walk comes next.</p>
+    <div class="report">
+      <div class="r-flag">Sample only. The restaurant, scores and notes are made up.</div>
+      <div class="r-head">
+        <div>
+          <h3>The Sample Grill</h3>
+          <p>Lunch · Unannounced visit · Counter service</p>
+        </div>
+        <div class="r-score"><b>3.5</b><span>Overall score,<br>out of 5</span></div>
+      </div>
+      <div class="r-bars">
+        <div class="r-bar"><span>Exterior</span><i><em style="width:80%"></em></i><b>4.0</b></div>
+        <div class="r-bar"><span>Arrival</span><i><em style="width:64%"></em></i><b>3.2</b></div>
+        <div class="r-bar"><span>FOH Staff</span><i><em style="width:76%"></em></i><b>3.8</b></div>
+        <div class="r-bar"><span>Food &amp; Beverage</span><i><em style="width:86%"></em></i><b>4.3</b></div>
+        <div class="r-bar"><span>Facility</span><i><em style="width:56%"></em></i><b>2.8</b></div>
+        <div class="r-bar"><span>Operations</span><i><em style="width:70%"></em></i><b>3.5</b></div>
+        <div class="r-bar"><span>Brand</span><i><em style="width:60%"></em></i><b>3.0</b></div>
+      </div>
+      <h4>What to fix, in order</h4>
+      <div class="r-rec">
+        <span class="r-n">1</span>
+        <div>
+          <h5>Restroom cleanliness</h5>
+          <p class="r-meta">Facility · 1, Critical · Priority · Quick fix</p>
+          <p class="r-note">"Soap dispenser empty. Paper towels on the floor at 12:40 PM."</p>
+          <dl><dt>What to do</dt><dd>Refill the soap now. Then check the restroom before, during and after each rush, and have the person who checked sign for it.</dd><dt>Why</dt><dd>Scored 1 out of 5 and marked as a priority.</dd><dt>If nothing changes</dt><dd>Guests often judge the kitchen by the restroom. An empty soap dispenser is also a health concern.</dd></dl>
+        </div>
+      </div>
+      <div class="r-rec">
+        <span class="r-n">2</span>
+        <div>
+          <h5>Time in line</h5>
+          <p class="r-meta">Arrival · 2m 10s over target</p>
+          <p class="r-note">"Six people waiting and one register open."</p>
+          <dl><dt>What to do</dt><dd>Open the second register when the line reaches four people, and pick who does it before the shift starts.</dd><dt>Why</dt><dd>Guests waited 6m 10s to order. The target is 4 minutes.</dd><dt>If nothing changes</dt><dd>Some guests will see the line and leave, and you may never know it.</dd></dl>
+        </div>
+      </div>
+      <div class="r-rec">
+        <span class="r-n">3</span>
+        <div>
+          <h5>Suggesting an add-on</h5>
+          <p class="r-meta">FOH Staff · 2, Needs Work · Quick fix</p>
+          <p class="r-note">"Order was right. Nobody offered a drink or a side."</p>
+          <dl><dt>What to do</dt><dd>Give the team one item to suggest each shift, and practice it at pre-shift.</dd><dt>Why</dt><dd>Scored 2 out of 5.</dd><dt>If nothing changes</dt><dd>You keep missing an easy sale on orders you already have.</dd></dl>
+        </div>
+      </div>
+      <h4>Service times</h4>
+      <div class="r-times">
+        <div><b>Time in line</b><span>6m 10s <i class="late">2m 10s over the 4-minute target</i></span></div>
+        <div><b>Order to food ready</b><span>7m 05s <i class="ok">On time. Target is 8 minutes</i></span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- FOUNDER -->
-<section class="section" id="founder">
+<section class="section section-alt" id="founder">
   <div class="wrap">
     <div class="section-kicker">Built By</div>
     <h2>39 years in the room.</h2>
-    <p class="prose">Victor "Manny" Martinez Lopez spent 39 years in hospitality — on the floor, in the kitchen, and in the back office managing a $20M+ P&L across 14 restaurants. He knows what it looks like when a dining room is actually working. And he knows what it costs when the small things — the invisible gaps between what your team says is happening and what's actually happening — go unchecked.</p>
-    <p class="prose">ADAM is the tool he wished existed every year he spent in those rooms.</p>
+    <p class="prose">Victor "Manny" Martinez Lopez has spent 39 years in hospitality: on the floor, in the kitchen, in the back office, and as a District Manager overseeing fourteen restaurants and their General Managers.</p>
+    <p class="prose">He knows what it looks like when a dining room is really working. He also knows how easily small things get missed when nobody is checking.</p>
+    <p class="prose">ADAM is the tool he wished he'd had all those years.</p>
     <div class="pull-quote">
       <p>"In hospitality, the best operators I ever worked alongside all had something in common — they had a trusted advisor in their corner. Someone who knew the numbers, walked the floor, read the room, and told them the truth. Most independent restaurant owners have never had that person. ADAM is that advisor — built from 39 years of being in those rooms myself. Advanced Dining Analysis &amp; Management. But honestly? It's named for what it does for you — it's the advisor you never had access to before."</p>
-      <cite>— Victor "Manny" Martinez Lopez, Founder &amp; Chairman, Martinez Hospitality Group LLC</cite>
+      <cite>Victor "Manny" Martinez Lopez, Founder &amp; Chairman, Martinez Hospitality Group LLC</cite>
     </div>
   </div>
 </section>
 
 <!-- FOUNDERS -->
-<section class="section section-alt" id="founders-circle">
+<section class="section" id="founders-circle" style="padding-bottom:0">
   <div class="wrap">
     <div class="section-kicker">Why Join Now</div>
     <h2>This isn't a pre-sale.<br>It's an invitation to build.</h2>
-    <p class="section-lede">ADAM's founders are a small, curated group of serious restaurant operators who will shape it from the ground up. You'll use ADAM in your own restaurant while it's being built, have direct access to Manny the whole way, get a real vote on what gets built next, and see your name in the product when it launches publicly.</p>
-    <p class="section-lede">Your founding pricing is your permanent reward for being part of building it. <strong>Limited to 15 founding member locations.</strong></p>
-    <div class="fc-benefits">
-      <div class="fc-benefit">
-        <div class="fc-benefit-mark"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#C79A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="fc-benefit-text">Early access — use ADAM in your restaurant now, while it's being built</span>
-      </div>
-      <div class="fc-benefit">
-        <div class="fc-benefit-mark"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#C79A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="fc-benefit-text">Manny personally reviews your first ADAM report</span>
-      </div>
-      <div class="fc-benefit">
-        <div class="fc-benefit-mark"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#C79A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="fc-benefit-text">Direct access to Manny during the entire build — not a support ticket, a real conversation</span>
-      </div>
-      <div class="fc-benefit">
-        <div class="fc-benefit-mark"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#C79A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="fc-benefit-text">Monthly 60-minute Founders Call and a vote on what gets built next</span>
-      </div>
-      <div class="fc-benefit">
-        <div class="fc-benefit-mark"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#C79A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="fc-benefit-text">Private feedback channel — your input drives decisions before the product ships</span>
-      </div>
-      <div class="fc-benefit">
-        <div class="fc-benefit-mark"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#C79A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="fc-benefit-text">Named as a Founding Member when ADAM launches publicly</span>
-      </div>
-      <div class="fc-benefit">
-        <div class="fc-benefit-mark"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#C79A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="fc-benefit-text">ADAM Pro, AI recommendations included, at $59/month per location — locked for life, regardless of what future pricing becomes</span>
-      </div>
-    </div>
+    <p class="section-lede">Founders are a small group of owners and consultants who help decide what ADAM becomes. You'll be in the beta, the early version that a few people use before launch. You try each part as it's ready, tell Manny what works and what doesn't, and have a direct line to him while it's being built.</p>
+    <p class="section-lede"><strong>In return, you keep a lower price for as long as you stay.</strong></p>
   </div>
 </section>
 
@@ -547,61 +651,73 @@ footer{
   <div class="wrap">
     <div class="section-kicker">Become a Founder</div>
     <h2>Two ways in.<br>One founding rate.</h2>
-    <p class="section-lede">One way in for restaurant owners, one for the consultants who serve them. Both get early access, the same co-creation role, and ADAM Pro at $59 per location per month — locked for life.</p>
+    <p class="section-lede">Own a restaurant? Use ADAM to see it with fresh eyes. Advise restaurants? Use ADAM to be those fresh eyes, under your own firm's name.</p>
     <div class="pricing-grid">
 
       <div class="price-card featured">
         <div class="price-label">For Restaurant Owners</div>
         <h3>Founding Member</h3>
-        <div class="price-amount">$299<span> one-time</span></div>
-        <p class="price-sub">3 months free at launch, then $59/mo per location, locked for life</p>
+        <p class="price-for">Find the problems in your restaurant, and know which one to fix first.</p>
+        <div class="price-amount">$299<span> once</span></div>
+        <p class="price-sub">Then $59 a month for as long as you stay. Monthly billing starts at launch.</p>
         <div class="price-divider"></div>
         <ul class="price-list">
-          <li>Early access — use ADAM now, during the build</li>
-          <li>Manny personally reviews your first report</li>
-          <li>First 3 months free at launch</li>
-          <li>Then ADAM Pro (AI recommendations included) at $59/mo — never increases</li>
-          <li>Covers one location; add more at $59/mo each</li>
-          <li>Monthly Founders Call (60 min) and a vote on the roadmap</li>
-          <li>Permanently named in the product as a Founding Member</li>
-          <li>Fully refundable if ADAM does not launch by March 21, 2027</li>
+          <li><strong>Run your own walk.</strong> Dining room, kitchen, office and safety. Do it yourself or hand it to a manager.</li>
+          <li><strong>Know what to fix first.</strong> A ranked list, with AI recommendations you approve.</li>
+          <li><strong>See if it worked.</strong> Walk it again and compare.</li>
+          <li><strong>Go over your first report with Manny.</strong> A one-on-one call with a former District Manager.</li>
+          <li><strong>Save $90 a month.</strong> The regular price for ADAM Pro will be $149. Your $299 pays for itself in the fourth month.</li>
+          <li><strong>Two restaurants?</strong> Add the second for $59 a month. Founders can have up to 2 locations.</li>
         </ul>
-        <a href="#apply" class="price-cta">Apply — Founding Member</a>
-        <p class="price-note">Limited to 15 locations · Reviewed personally by Manny</p>
+        <a href="#apply" class="price-cta" data-tier="1">Apply as a Founding Member</a>
+        <p class="price-note">10 restaurant locations</p>
       </div>
 
       <div class="price-card">
         <div class="price-label">For Hospitality Consultants</div>
         <h3>Founding Partner</h3>
-        <div class="price-amount">$299<span> one-time</span></div>
-        <p class="price-sub">then $59/mo per client location, locked for life</p>
+        <p class="price-for">Be the district manager your clients never had.</p>
+        <div class="price-amount">$299<span> once</span></div>
+        <p class="price-sub">Then $59 a month per client location for as long as you stay. Monthly billing starts at launch.</p>
         <div class="price-divider"></div>
         <ul class="price-list">
-          <li>Early access — use ADAM with your clients during the build</li>
-          <li>ADAM Pro (AI recommendations included) for every client</li>
-          <li>$59/mo per client location — locked for life, no matter how many clients you add</li>
-          <li>Your firm's name on every report you deliver</li>
-          <li>Monthly Founders Call (60 min) and a vote on the roadmap</li>
-          <li>Permanently listed in the product as a Founding Partner</li>
-          <li>Fully refundable if ADAM does not launch by March 21, 2027</li>
+          <li><strong>Your firm on every report.</strong> Your name, logo and colors.</li>
+          <li><strong>Every client in one place.</strong> Run audits, publish reports and see each client's results.</li>
+          <li><strong>You have the final word.</strong> ADAM drafts the recommendations. You edit and approve them before the client sees anything.</li>
+          <li><strong>Set up with Manny.</strong> A one-on-one session to get your firm and first client audit ready.</li>
+          <li><strong>Your clients stay yours.</strong> We won't pitch them our consulting services.</li>
+          <li><strong>$59 on your first 10 client locations.</strong> The regular price will start at $99. After your first 10, you pay $89 each, then $79 each from the 16th on.</li>
         </ul>
-        <a href="#apply" class="price-cta-ghost">Apply — Founding Partner</a>
-        <p class="price-note">Limited to 5 consulting firms · Reviewed personally by Manny</p>
+        <a href="#apply" class="price-cta-ghost" data-tier="2">Apply as a Founding Partner</a>
+        <p class="price-note">3 consulting firms</p>
       </div>
 
     </div>
+    <div class="both">
+      <h3>Every founder also gets</h3>
+      <div class="both-grid">
+        <div><strong>A place in the beta</strong><span>Try each part of ADAM as it's ready. No monthly fee until launch.</span></div>
+        <div><strong>A say in what gets built</strong><span>A 60-minute Founders Call every month, and a vote on what comes next.</span></div>
+        <div><strong>Your name in ADAM</strong><span>Listed as a founder in the product.</span></div>
+        <div><strong>Your $299 back</strong><span>If ADAM doesn't launch by March 21, 2027.</span></div>
+      </div>
+    </div>
+    <div class="dropin">
+      <h3>Manny may drop in.</h3>
+      <p>If you're a Founding Member in San Diego County and you say yes at sign-up, he may visit as a surprise guest, score what he sees and go over it with you. The report goes only to you.</p>
+    </div>
     <div class="pricing-caveat">
-      <strong>How it works:</strong> Submit your application below. Manny reviews every application personally. If accepted, you'll receive a secure payment link via email. Payment activates your founding membership, gives you early access, and locks your rate.
+      <strong>How it works:</strong> Apply below. It costs nothing. You'll hear from Manny within 3 business days. If it's a fit, he'll hold your spot and email you a secure payment link when your beta group opens. Your $299 locks in your founding rate.
     </div>
   </div>
 </section>
 
 <!-- APPLICATION -->
 <section class="section section-alt" id="apply">
-  <div class="wrap">
+  <div class="wrap" id="applyBox">
     <div class="section-kicker">Apply to Join</div>
-    <h2>Tell us about your restaurant.</h2>
-    <p class="section-lede">Every application is read by Manny personally. This isn't a form that feeds an algorithm — it's the start of a conversation. If you're accepted, you'll hear back with next steps.</p>
+    <h2>Tell me about your restaurant or firm.</h2>
+    <p class="section-lede">I read every application myself, and I'll email you within 3 business days either way. Applying is free.</p>
     <div class="form-wrap">
       <form id="adamForm">
         <div class="form-row">
@@ -628,27 +744,45 @@ footer{
           <label for="ftier">Which are you applying for? <span style="color:var(--gold)">*</span></label>
           <select id="ftier" name="tier" required>
             <option value="" disabled selected>Select one</option>
-            <option value="Founding Member (owner) — $299">Founding Member — restaurant owner</option>
-            <option value="Founding Partner (consultant) — $299">Founding Partner — hospitality consultant</option>
+            <option value="Founding Member (owner) — $299">Founding Member (restaurant owner)</option>
+            <option value="Founding Partner (consultant) — $299">Founding Partner (hospitality consultant)</option>
           </select>
         </div>
         <div class="field">
-          <label for="fabout">Tell me about your restaurant <span style="color:var(--gold)">*</span></label>
-          <span class="hint">Concept, size, how long you've been operating. Consultants: tell me about your practice and the restaurants you work with.</span>
+          <label for="fabout">Tell me about your restaurant or firm <span style="color:var(--gold)">*</span></label>
+          <span class="hint">Owners: concept, size, city and how long you've been open. Consultants: your practice, and the restaurants you work with.</span>
           <textarea id="fabout" name="about" placeholder="Give me the picture..." required style="min-height:110px;"></textarea>
         </div>
         <div class="field">
-          <label for="fblindspot">What's the biggest operational blind spot you're currently living with? <span style="color:var(--gold)">*</span></label>
-          <span class="hint">The thing that keeps you up at night — or the thing you suspect is costing you that you can't quite see</span>
-          <textarea id="fblindspot" name="blindspot" placeholder="Be honest — that's the whole point..." required style="min-height:110px;"></textarea>
+          <label for="fblindspot">What's the biggest operational blind spot you see? <span style="color:var(--gold)">*</span></label>
+          <span class="hint">The thing that keeps you up at night, or a problem you suspect but can't quite see. Consultants: what do your clients miss most?</span>
+          <textarea id="fblindspot" name="blindspot" placeholder="Be honest. That's the whole point." required style="min-height:110px;"></textarea>
         </div>
         <div class="field">
           <label for="fwhy">Why do you want to be part of building ADAM? <span style="color:var(--gold)">*</span></label>
-          <textarea id="fwhy" name="why" placeholder="This one matters to us..." required style="min-height:90px;"></textarea>
+          <textarea id="fwhy" name="why" placeholder="This one matters to me." required style="min-height:90px;"></textarea>
         </div>
         <button type="submit" class="submit-btn" data-fs-submit-btn>Submit My Application</button>
-        <div data-fs-success class="form-status show" style="display:none">Application received. Manny reviews every application personally. You'll hear back with next steps.</div><div data-fs-error class="form-status show" style="display:none;color:#e87a7a"></div>
+        <div data-fs-error class="form-status show" role="alert" style="display:none;color:#e87a7a"></div>
       </form>
+    </div>
+  </div>
+  <div class="wrap confirm" id="applyDone" tabindex="-1" style="display:none">
+    <div class="section-kicker">Application Received</div>
+    <h2 id="applyThanks">Thank you.</h2>
+    <p class="section-lede">Your application is in. Thank you for taking the time to tell me about your business and where you want it to go.</p>
+    <div class="confirm-card">
+      <h3>What happens next</h3>
+      <ol class="confirm-steps">
+        <li><strong>I read your application myself.</strong>Every word, start to finish.</li>
+        <li><strong>You hear from me within 3 business days.</strong>I'll email you either way, and ask any questions I have.</li>
+        <li><strong>If it's a fit, you'll get your invitation.</strong>I'll hold your spot and send a secure payment link when your beta group opens. You owe nothing today.</li>
+      </ol>
+      <div class="confirm-sign">
+        Need to add something? Write to me at <a href="mailto:manny@martinezconsultingco.com">manny@martinezconsultingco.com</a>.
+        <div class="who">Manny Martinez</div>
+        <div class="role">Founder, ADAM</div>
+      </div>
     </div>
   </div>
 </section>
@@ -678,15 +812,17 @@ footer{
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   var form = document.getElementById('adamForm');
-  var successDiv = form.querySelector('[data-fs-success]');
   var errorDiv = form.querySelector('[data-fs-error]');
   var btn = form.querySelector('[data-fs-submit-btn]');
+
+  document.querySelectorAll('[data-tier]').forEach(function(a) {
+    a.addEventListener('click', function() { document.getElementById('ftier').selectedIndex = +a.dataset.tier; });
+  });
 
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
     btn.textContent = 'Submitting...';
     btn.disabled = true;
-    successDiv.style.display = 'none';
     errorDiv.style.display = 'none';
 
     var data = new FormData(form);
@@ -702,26 +838,31 @@ document.addEventListener('DOMContentLoaded', function() {
       'Biggest blind spot: ' + payload.blindspot,
       'Why join: ' + payload.why
     ].join('\n\n');
+    var names = payload.name.trim().split(/\s+/);
     var hsFields = [
-      { name: 'firstname', value: payload.name },
+      { name: 'firstname', value: names[0] },
       { name: 'email', value: payload.email },
       { name: 'company', value: payload.restaurant },
       { name: 'message', value: answers }
     ];
+    if (names.length > 1) { hsFields.push({ name: 'lastname', value: names.slice(1).join(' ') }); }
     if (payload.phone) { hsFields.push({ name: 'phone', value: payload.phone }); }
 
     try {
-      var res = await fetch('https://api.hsforms.com/submissions/v3/integration/submit/246384964/05d9d0d0-88e3-4ca9-a002-44bc03df5b8c', {
+      var res = await fetch('https://api.hsforms.com/submissions/v3/integration/submit/246384964/ad99b1ce-ff55-473d-9cb9-f5e9986ae20c', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields: hsFields, context: { pageUri: window.location.href, pageName: 'ADAM Application' } })
       });
       if (!res.ok) { throw new Error('HubSpot returned ' + res.status); }
-      successDiv.style.display = 'block';
+      var first = names[0];
+      var done = document.getElementById('applyDone');
+      document.getElementById('applyThanks').textContent = first ? 'Thank you, ' + first + '.' : 'Thank you.';
+      document.getElementById('applyBox').style.display = 'none';
+      done.style.display = 'block';
       form.reset();
-      btn.textContent = 'Application Submitted';
-      btn.style.background = 'rgba(199,154,68,0.25)';
-      btn.style.color = 'var(--gold-bright)';
+      document.getElementById('apply').scrollIntoView();
+      done.focus({ preventScroll: true });
     } catch(err) {
       console.error('Application error:', err);
       errorDiv.textContent = 'Your application did not go through. Your answers are still here, so please try again, or email manny@martinezconsultingco.com.';
